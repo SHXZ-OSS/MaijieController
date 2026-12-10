@@ -1,0 +1,21 @@
+# Build outputs
+bin/
+obj/
+publish/
+publish-*/
+dist/
+
+# IDE / user files
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# Logs and local data
+logs/
+*.log
+
+# OS files
+Thumbs.db
+.DS_Store
