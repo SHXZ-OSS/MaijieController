@@ -1,0 +1,121 @@
+<Page
+    x:Class="MaijieController.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:CommunityToolkit.WinUI.Controls"
+    Background="Transparent"
+    NavigationCacheMode="Required">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="PageHeader"
+                   MaxWidth="1064"
+                   Margin="36,24,36,0"
+                   Style="{StaticResource TitleTextBlockStyle}"
+                   Text="设置" />
+
+        <ScrollView Grid.Row="1"
+                    Padding="36,0,36,0"
+                    VerticalScrollBarVisibility="Auto"
+                    VerticalScrollMode="Auto">
+            <StackPanel MaxWidth="1064" Spacing="4" Margin="0,0,0,36">
+
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False"
+                         Severity="Informational" Title="" Message=""
+                         Margin="0,12,0,0"
+                         Visibility="{Binding IsOpen, ElementName=StatusBar, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="串口" />
+
+                <ctk:SettingsCard Header="端口" Description="留空自动检测，或指定 COM 口">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE703;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox x:Name="PortBox" Width="160" LostFocus="PortBox_LostFocus" />
+                        <ComboBox x:Name="PortList" Width="140"
+                                  SelectionChanged="PortList_SelectionChanged" />
+                        <Button Content="刷新" Click="RefreshPorts_Click" />
+                    </StackPanel>
+                </ctk:SettingsCard>
+
+                <ctk:SettingsCard Header="波特率" Description="默认 115200，8N1">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE9D9;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <TextBox x:Name="BaudBox" Width="160" Text="115200" LostFocus="BaudBox_LostFocus" />
+                </ctk:SettingsCard>
+
+                <ctk:SettingsCard Header="启动时自动连接" Description="程序启动后自动查找中控">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE768;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="AutoConnect" OnContent="" OffContent=""
+                                  Toggled="Settings_Toggled" />
+                </ctk:SettingsCard>
+
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="窗口与启动" />
+
+                <ctk:SettingsCard Header="主窗口置顶" Description="窗口保持在其他窗口之上">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE840;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="AlwaysOnTop" OnContent="" OffContent=""
+                                  Toggled="Settings_Toggled" />
+                </ctk:SettingsCard>
+
+                <ctk:SettingsCard Header="启动时最小化" Description="启动后直接进入托盘">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE921;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="StartMinimized" OnContent="" OffContent=""
+                                  Toggled="Settings_Toggled" />
+                </ctk:SettingsCard>
+
+                <ctk:SettingsCard Header="开机自启" Description="登录 Windows 后自动启动">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE7E8;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="AutoStart" OnContent="" OffContent=""
+                                  Toggled="Settings_Toggled" />
+                </ctk:SettingsCard>
+
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="开发者模式" />
+
+                <ctk:SettingsCard Header="启用开发者模式" Description="直接读写中控存储、发送原始帧，可能损坏中控">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE7BA;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <ToggleSwitch x:Name="DeveloperMode" OnContent="" OffContent=""
+                                  Toggled="DeveloperMode_Toggled" />
+                </ctk:SettingsCard>
+
+                <StackPanel x:Name="DeveloperPanel" Spacing="8" Visibility="Collapsed">
+                    <InfoBar IsOpen="True" IsClosable="False" Severity="Warning"
+                             Title="危险功能"
+                             Message="直接读写中控存储、发送原始帧，可能损坏中控。" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Content="控制码" Click="OpenCodes_Click" />
+                        <Button Content="原始存储 / 服务器" Click="OpenAdvanced_Click" />
+                        <Button Content="运行日志 / 完整帧" Click="OpenLogs_Click" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="关于" />
+
+                <ctk:SettingsCard Header="GitHub" Description="项目主页与更新">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE774;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <HyperlinkButton Content="SHXZ-OSS/MaijieController"
+                                     NavigateUri="https://github.com/SHXZ-OSS/MaijieController" />
+                </ctk:SettingsCard>
+
+            </StackPanel>
+        </ScrollView>
+    </Grid>
+</Page>

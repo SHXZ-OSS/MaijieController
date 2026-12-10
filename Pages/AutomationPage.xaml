@@ -1,0 +1,75 @@
+<Page
+    x:Class="MaijieController.Pages.AutomationPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:CommunityToolkit.WinUI.Controls"
+    Background="Transparent"
+    NavigationCacheMode="Required">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="PageHeader"
+                   MaxWidth="1064"
+                   Margin="36,24,36,0"
+                   Style="{StaticResource TitleTextBlockStyle}"
+                   Text="自动化" />
+
+        <ScrollViewer Grid.Row="1"
+                      Padding="36,0,36,0"
+                      VerticalScrollBarVisibility="Auto"
+                      VerticalScrollMode="Auto">
+            <StackPanel MaxWidth="1064" Spacing="4" Margin="0,0,0,36">
+
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="自动化规则" />
+
+                <ItemsControl x:Name="AutomationList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="4" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ctk:SettingsCard Header="{Binding Name}">
+                                <ctk:SettingsCard.HeaderIcon>
+                                    <FontIcon Glyph="{Binding Glyph}" />
+                                </ctk:SettingsCard.HeaderIcon>
+                                <StackPanel Orientation="Horizontal" Spacing="4">
+                                    <ToggleSwitch IsOn="{Binding Enabled, Mode=OneWay}"
+                                                  OnContent="" OffContent=""
+                                                  Toggled="Enabled_Toggled" />
+                                    <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+                                                Visibility="{Binding IsCustom, Converter={StaticResource BoolToVisibility}}">
+                                        <Button Style="{StaticResource SubtleButtonStyle}"
+                                                Click="Test_Click" ToolTipService.ToolTip="测试">
+                                            <FontIcon Glyph="&#xE768;" FontSize="16" />
+                                        </Button>
+                                        <Button Style="{StaticResource SubtleButtonStyle}"
+                                                Click="Edit_Click" ToolTipService.ToolTip="编辑">
+                                            <FontIcon Glyph="&#xE70F;" FontSize="16" />
+                                        </Button>
+                                        <Button Style="{StaticResource SubtleButtonStyle}"
+                                                Click="Delete_Click" ToolTipService.ToolTip="删除">
+                                            <FontIcon Glyph="&#xE74D;" FontSize="16" />
+                                        </Button>
+                                    </StackPanel>
+                                </StackPanel>
+                            </ctk:SettingsCard>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button Style="{StaticResource AccentButtonStyle}"
+                        Content="新增自动化"
+                        Click="Add_Click"
+                        Margin="0,12,0,0"
+                        HorizontalAlignment="Left" />
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -1,0 +1,77 @@
+<Page
+    x:Class="MaijieController.Pages.CardsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctk="using:CommunityToolkit.WinUI.Controls"
+    Background="Transparent"
+    NavigationCacheMode="Required">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="PageHeader"
+                   MaxWidth="1064"
+                   Margin="36,24,36,0"
+                   Style="{StaticResource TitleTextBlockStyle}"
+                   Text="卡号" />
+
+        <ScrollViewer Grid.Row="1"
+                      Padding="36,0,36,0"
+                      VerticalScrollBarVisibility="Auto"
+                      VerticalScrollMode="Auto">
+            <StackPanel MaxWidth="1064" Spacing="4" Margin="0,0,0,36">
+
+                <InfoBar x:Name="StatusBar" IsOpen="False" IsClosable="False"
+                         Severity="Informational" Title="" Message=""
+                         Margin="0,12,0,0"
+                         Visibility="{Binding IsOpen, ElementName=StatusBar, Converter={StaticResource BoolToVisibility}}" />
+
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="卡号区" />
+
+                <ctk:SettingsCard Header="卡版本" Description="读取或写入中控保存的卡号区">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE8C7;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBox x:Name="VersionBox" Width="140" Text="V0.0000" />
+                        <Button x:Name="ReadButton" Click="Read_Click" Content="读取卡号" />
+                        <Button x:Name="WriteButton" Style="{StaticResource AccentButtonStyle}"
+                                Click="Write_Click" Content="写入卡号" />
+                    </StackPanel>
+                </ctk:SettingsCard>
+
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="卡号列表" />
+
+                <ctk:SettingsCard Header="卡号"
+                                  Description="每行一个卡号"
+                                  ContentAlignment="Vertical"
+                                  HorizontalContentAlignment="Stretch">
+                    <ctk:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE8EF;" />
+                    </ctk:SettingsCard.HeaderIcon>
+                    <StackPanel Spacing="12">
+                        <TextBox x:Name="CardTextBox" Height="420" AcceptsReturn="True"
+                                 TextWrapping="NoWrap" FontFamily="Consolas" FontSize="13"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button x:Name="CaptureButton" Content="刷卡采集" Click="Capture_Click" />
+                            <Button Content="清空" Click="Clear_Click" />
+                            <TextBlock x:Name="CountText" Style="{StaticResource CaptionTextBlockStyle}"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       VerticalAlignment="Center" Margin="8,0,0,0" />
+                        </StackPanel>
+
+                        <ProgressBar x:Name="Progress" Height="3" Minimum="0" Maximum="100"
+                                     Visibility="Collapsed" />
+                    </StackPanel>
+                </ctk:SettingsCard>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

@@ -1,0 +1,73 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <RootNamespace>MaijieController</RootNamespace>
+    <AssemblyName>MaijieController</AssemblyName>
+    <Version>1.0.0</Version>
+    <Company>SHXZ-OSS</Company>
+    <Product>迈杰中控</Product>
+    <Description>迈杰中控串口控制程序</Description>
+    <RepositoryUrl>https://github.com/SHXZ-OSS/MaijieController</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/SHXZ-OSS/MaijieController</PackageProjectUrl>
+    <RepositoryType>git</RepositoryType>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.0" />
+    <!-- 不用的 AI/ML/Search/Widgets 按 NuGet 包整体排除 -->
+    <PackageReference Include="Microsoft.WindowsAppSDK.AI" Version="2.7.0" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.ML" Version="2.7.0" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Search" Version="2.7.0" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.Widgets" Version="2.7.0" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.Windows.AI.MachineLearning" Version="2.5.96" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.9457" />
+    <PackageReference Include="System.IO.Ports" Version="9.0.0" />
+    <PackageReference Include="CommunityToolkit.WinUI.Controls.SettingsControls" Version="8.2.251219" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="app.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- dotnet publish 不会自动带上 WinUI 的 XBF/PRI，导致启动时创建窗口崩溃 -->
+  <Target Name="IncludeWinUIXamlResourcesInPublish"
+          AfterTargets="ComputeResolvedFilesToPublishList"
+          BeforeTargets="CopyFilesToPublishDirectory">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(Extension)' == '.xbf'" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(Filename)%(Extension)' == '$(TargetName).pri'" />
+      <_WinUIXamlFile Include="$(OutDir)**\*.xbf" />
+      <_WinUIXamlFile Include="$(OutDir)$(TargetName).pri" />
+      <ResolvedFileToPublish Include="@(_WinUIXamlFile)"
+                             RelativePath="%(RecursiveDir)%(Filename)%(Extension)"
+                             CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+
+  <!-- 传递依赖若仍带进来，按包来源兜底剔除 -->
+  <Target Name="TrimUnusedWindowsAppSdkPackages"
+          AfterTargets="ComputeResolvedFilesToPublishList"
+          BeforeTargets="CopyFilesToPublishDirectory">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="'%(ResolvedFileToPublish.NuGetPackageId)' == 'Microsoft.WindowsAppSDK.AI' Or
+                                        '%(ResolvedFileToPublish.NuGetPackageId)' == 'Microsoft.WindowsAppSDK.ML' Or
+                                        '%(ResolvedFileToPublish.NuGetPackageId)' == 'Microsoft.WindowsAppSDK.Search' Or
+                                        '%(ResolvedFileToPublish.NuGetPackageId)' == 'Microsoft.WindowsAppSDK.Widgets' Or
+                                        '%(ResolvedFileToPublish.NuGetPackageId)' == 'Microsoft.Windows.AI.MachineLearning'" />
+    </ItemGroup>
+  </Target>
+</Project>
